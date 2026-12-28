@@ -1,0 +1,8 @@
+# Privacy: nooit platte-tekstcodes of gastenlijsten committen
+guests.csv
+*.local.csv
+
+# Systeem- en editorbestanden
+.DS_Store
+Thumbs.db
+.vscode/
