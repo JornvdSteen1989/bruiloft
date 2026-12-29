@@ -311,7 +311,7 @@
                         <i class="fa-solid fa-bed"></i>
                     </div>
                     <h3 class="font-display text-2xl text-sepia">Overnachten</h3>
-                    <p class="font-serif text-base text-sepia-light leading-relaxed">
+                    <p id="stay-info" class="font-serif text-base text-sepia-light leading-relaxed">
                         Informatie over kamers op het kasteelterrein en B&amp;B's in Gesves &amp; Namur volgt bij de officiële uitnodiging.
                     </p>
                 </div>
@@ -374,10 +374,10 @@
                         <label class="block text-xs font-sans uppercase tracking-wider text-sepia mb-2">
                             Aanwezigheid *
                         </label>
-                        <div class="space-y-3 font-serif text-base text-sepia-dark">
-                            <label id="rsvp-weekend-option" class="flex items-center gap-3 cursor-pointer p-3 border border-sepia-border/60 rounded-sm bg-cream/50 hover:bg-cream transition-colors">
+                        <div id="rsvp-attendance-options" class="space-y-3 font-serif text-base text-sepia-dark">
+                            <label class="flex items-center gap-3 cursor-pointer p-3 border border-sepia-border/60 rounded-sm bg-cream/50 hover:bg-cream transition-colors">
                                 <input type="radio" name="attendance" value="full-weekend" checked class="accent-sepia">
-                                <span>Ja, ik ben/wij zijn het <strong>gehele weekend</strong> aanwezig (2 - 4 juli)</span>
+                                <span>Ja, ik ben/wij zijn het <strong>gehele weekend</strong> aanwezig (2 – 4 juli)</span>
                             </label>
                             <label class="flex items-center gap-3 cursor-pointer p-3 border border-sepia-border/60 rounded-sm bg-cream/50 hover:bg-cream transition-colors">
                                 <input type="radio" name="attendance" value="saturday-only" class="accent-sepia">
@@ -447,6 +447,43 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
+        // --- OVERNACHTINGSINFO PER ROL ---
+        const STAY_INFO = {
+            chateau: "Jullie slapen het hele weekend in <strong>Château de Goyet</strong>. Details over de kamerindeling volgen bij de officiële uitnodiging.",
+            manoir: "Jullie slapen het hele weekend in de <strong>Manoir</strong> op het domein. Details over de kamerindeling volgen bij de officiële uitnodiging.",
+            hotel: "Jullie zijn het hele weekend welkom. Een hotel of B&amp;B in de buurt (Gesves / Namur) dien je zelf te boeken.",
+            zatzon: "Jullie zijn zaterdag en zondag welkom. Een hotel of B&amp;B in de buurt (Gesves / Namur) dien je zelf te boeken.",
+            ceremonie: "Jullie zijn zaterdag van harte welkom voor de ceremonie en receptie. Overnachten is hiervoor niet nodig."
+        };
+
+        // --- RSVP-OPTIES PER ROL ---
+        const RSVP_OPTIONS = {
+            chateau: [
+                { value: "full-weekend", label: "Ja, ik ben/wij zijn het <strong>gehele weekend</strong> aanwezig (2 – 4 juli)" },
+                { value: "saturday-only", label: "Ja, ik ben/wij zijn alleen op <strong>zaterdag 3 juli</strong> aanwezig" },
+                { value: "declined", label: "Helaas kan ik / kunnen wij er niet bij zijn" }
+            ],
+            manoir: [
+                { value: "full-weekend", label: "Ja, ik ben/wij zijn het <strong>gehele weekend</strong> aanwezig (2 – 4 juli)" },
+                { value: "saturday-only", label: "Ja, ik ben/wij zijn alleen op <strong>zaterdag 3 juli</strong> aanwezig" },
+                { value: "declined", label: "Helaas kan ik / kunnen wij er niet bij zijn" }
+            ],
+            hotel: [
+                { value: "full-weekend", label: "Ja, ik ben/wij zijn het <strong>gehele weekend</strong> aanwezig (2 – 4 juli)" },
+                { value: "saturday-only", label: "Ja, ik ben/wij zijn alleen op <strong>zaterdag 3 juli</strong> aanwezig" },
+                { value: "declined", label: "Helaas kan ik / kunnen wij er niet bij zijn" }
+            ],
+            zatzon: [
+                { value: "sat-sun", label: "Ja, ik ben/wij zijn <strong>zaterdag 3 en zondag 4 juli</strong> aanwezig" },
+                { value: "saturday-only", label: "Ja, ik ben/wij zijn alleen op <strong>zaterdag 3 juli</strong> aanwezig" },
+                { value: "declined", label: "Helaas kan ik / kunnen wij er niet bij zijn" }
+            ],
+            ceremonie: [
+                { value: "ceremony-reception", label: "Ja, ik ben/wij zijn erbij tijdens de <strong>ceremonie en receptie</strong> op zaterdag 3 juli" },
+                { value: "declined", label: "Helaas kan ik / kunnen wij er niet bij zijn" }
+            ]
+        };
+
         // --- PROGRAMMA DATA PER ROL ---
         const SCHEDULE_CARDS = {
             vrijdag: {
@@ -456,9 +493,11 @@
                 dress: "Kleding: Smart Casual",
                 highlight: false,
                 items: [
-                    { time: "16:00", text: "Aankomst & Inchecken", roles: ["weekend"] },
-                    { time: "18:30", text: "Informele Welkomstborrel & BBQ", roles: ["weekend"] },
-                    { time: "22:00", text: "Gezellige avond in de kasteeltuin", roles: ["weekend"] }
+                    { time: "16:00", text: "Aankomst & Inchecken in het Château", roles: ["chateau"] },
+                    { time: "16:00", text: "Aankomst & Inchecken in de Manoir", roles: ["manoir"] },
+                    { time: "16:00", text: "Aankomst & Welkom op het domein", roles: ["hotel"] },
+                    { time: "18:30", text: "Informele Welkomstborrel & BBQ", roles: ["chateau", "manoir", "hotel"] },
+                    { time: "22:00", text: "Gezellige avond in de kasteeltuin", roles: ["chateau", "manoir", "hotel"] }
                 ]
             },
             zaterdag: {
@@ -468,11 +507,11 @@
                 dress: "Kleding: Black Tie Optional / Chic",
                 highlight: true,
                 items: [
-                    { time: "14:00", text: "Ontvangst gasten", roles: ["weekend", "dag"] },
-                    { time: "14:30", text: "Feestelijke Ceremonie", roles: ["weekend", "dag"], bold: true },
-                    { time: "16:00", text: "Proost & Bruidstaart", roles: ["weekend", "dag"] },
-                    { time: "18:30", text: "Diner in de Orangerie", roles: ["weekend", "dag"] },
-                    { time: "21:00", text: "Openingsdans & Feest", roles: ["weekend", "dag", "avond"], bold: true }
+                    { time: "14:00", text: "Ontvangst gasten", roles: ["chateau", "manoir", "hotel", "zatzon", "ceremonie"] },
+                    { time: "14:30", text: "Feestelijke Ceremonie", roles: ["chateau", "manoir", "hotel", "zatzon", "ceremonie"], bold: true },
+                    { time: "16:00", text: "Proost, Receptie & Bruidstaart", roles: ["chateau", "manoir", "hotel", "zatzon", "ceremonie"] },
+                    { time: "18:30", text: "Diner in de Orangerie", roles: ["chateau", "manoir", "hotel", "zatzon"] },
+                    { time: "21:00", text: "Openingsdans & Feest", roles: ["chateau", "manoir", "hotel", "zatzon"], bold: true }
                 ]
             },
             zondag: {
@@ -482,27 +521,37 @@
                 dress: "Kleding: Comfy & Casual",
                 highlight: false,
                 items: [
-                    { time: "10:00", text: "Uitgebreide Nageniet-Brunch", roles: ["weekend"] },
-                    { time: "12:30", text: "Afscheid & Uitchecken", roles: ["weekend"] }
+                    { time: "10:00", text: "Uitgebreide Nageniet-Brunch", roles: ["chateau", "manoir", "hotel", "zatzon"] },
+                    { time: "12:30", text: "Afscheid & Uitchecken", roles: ["chateau", "manoir", "hotel", "zatzon"] }
                 ]
             }
         };
 
         // --- GASTPROFIELEN (key = SHA-256 hash van lowercase code) ---
-        const GUEST_PROFILES = {
-    "9a61be0d2363baff7bd76e0fd2806b12f5d7cf1998221b45f195eb044e46b2c0": {
+const GUEST_PROFILES = {
+    "568538f812f60e8a9e66cb262f11ad1d9d63f2d299a2b030dba0c73798382c24": {
         "name": "Len & Mech",
-        "greeting": "Welkom Len & Mech",
-        "role": "weekend"
+        "greeting": "Welkom Len & Mech!",
+        "role": "chateau"
+    },
+    "f468d440ec00564a56ac108bba524b5ead0059bab18b3b7535c271836814ba09": {
+        "name": "Marjolein en Jesper",
+        "greeting": "Welkom Marjolein en Jesper!",
+        "role": "manoir"
+    },
+    "50145e99f29f38faabf87e22f6e4dc3e31b2edcd4ee961347fab5322d78d19da": {
+        "name": "Yoeri en Tessa",
+        "greeting": "Welkom Yoeri en Tessa",
+        "role": "hotel"
     },
     "d6e113f517b3b8268c4abc7c724d9224d8ff9250c0ee94115910238e069c9222": {
         "name": "Jan & Ingrid",
-        "greeting": "Welkom Jan en Ingrid",
+        "greeting": "Welkom Jan en Ingrid!",
         "role": "zatzon"
     },
     "354c6310b91b5663e5ac65f7d416eb78c9cb527ddd016d9bdf367f5bc6a42020": {
         "name": "Bert & Milly",
-        "greeting": "Welkom Bert en Milly",
+        "greeting": "Welkom Bert en Milly!",
         "role": "ceremonie"
     }
 };
@@ -546,15 +595,20 @@
                 nameInput.value = profile.name;
             }
 
-            const weekendOpt = document.getElementById('rsvp-weekend-option');
-            if (weekendOpt) {
-                if (profile.role !== 'weekend') {
-                    weekendOpt.classList.add('hidden');
-                    const satRadio = document.querySelector('input[name="attendance"][value="saturday-only"]');
-                    if (satRadio) satRadio.checked = true;
-                } else {
-                    weekendOpt.classList.remove('hidden');
-                }
+            const stayEl = document.getElementById('stay-info');
+            if (stayEl && STAY_INFO[profile.role]) {
+                stayEl.innerHTML = STAY_INFO[profile.role];
+            }
+
+            const rsvpContainer = document.getElementById('rsvp-attendance-options');
+            const options = RSVP_OPTIONS[profile.role] || RSVP_OPTIONS.hotel;
+            if (rsvpContainer) {
+                rsvpContainer.innerHTML = options.map((opt, idx) => `
+                    <label class="flex items-center gap-3 cursor-pointer p-3 border border-sepia-border/60 rounded-sm bg-cream/50 hover:bg-cream transition-colors">
+                        <input type="radio" name="attendance" value="${opt.value}" ${idx === 0 ? 'checked' : ''} class="accent-sepia">
+                        <span>${opt.label}</span>
+                    </label>
+                `).join('');
             }
 
             renderProgramma(profile.role);
@@ -573,7 +627,9 @@
 
             grid.className = visibleCards.length === 1
                 ? "max-w-md mx-auto relative"
-                : "grid md:grid-cols-3 gap-8 relative";
+                : visibleCards.length === 2
+                    ? "grid md:grid-cols-2 gap-8 max-w-3xl mx-auto relative"
+                    : "grid md:grid-cols-3 gap-8 relative";
 
             grid.innerHTML = visibleCards.map(card => `
                 <div class="bg-cardBg p-8 ${card.highlight ? 'border-2 border-sepia/60 relative' : 'border border-sepia-border/60'} rounded-sm card-shadow flex flex-col justify-between">
