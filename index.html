@@ -63,13 +63,13 @@
          style="background-image: radial-gradient(#3E2B22 0.25px, transparent 0.25px); background-size: 20px 20px;">
         <div class="w-full max-w-md bg-cardBg p-8 sm:p-10 border border-sepia-border rounded-sm card-shadow text-center space-y-6 my-8">
             <div class="space-y-2">
-                <span class="font-sans text-[11px] text-sepia-light block">
+                <span class="font-display text-[20px] text-sepia-light block">
                     Uitnodiging
                 </span>
-                <h1 class="font-display text-4xl text-sepia font-normal">
+                <h1 class="font-serif text-[40px] text-sepia font-normal">
                     Jorn <span class="font-serif italic text-sepia-muted">&amp;</span> Reanne
                 </h1>
-                <p class="font-serif italic text-sepia-light text-base">
+                <p class="font-sans text-sepia-light text-base">
                     2 – 4 juli 2027 · Château de Goyet
                 </p>
             </div>
@@ -82,12 +82,12 @@
 
             <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
                 <div class="text-left">
-                    <label for="access-code" class="block text-[11px] font-sans text-sepia mb-2">
+                    <label for="access-code" class="font-sans text-sepia mb-2">
                         Persoonlijke toegangscode
                     </label>
                     <input type="text" id="access-code" required autocomplete="off"
                            class="w-full bg-cream border border-sepia-border p-3 text-center uppercase tracking-[0.2em] focus:outline-none focus:border-sepia text-sepia rounded-sm font-sans text-sm"
-                           placeholder="BIJV. JANSEN27">
+                           placeholder="Bijvoorbeeld JORNREAN27">
                 </div>
 
                 <p id="login-error" class="hidden text-xs font-sans text-red-800 bg-red-50 border border-red-200 px-3 py-2 rounded-sm">
@@ -95,12 +95,12 @@
                 </p>
 
                 <button type="submit"
-                        class="w-full px-6 py-3 bg-sepia text-cream hover:bg-sepia-dark transition-all duration-300 font-sans text-xs font-medium rounded-sm">
-                    Open Uitnodiging
+                        class="w-full px-6 py-3 bg-sepia text-cream hover:bg-sepia-dark transition-all duration-300 font-sans font-medium rounded-sm">
+                    Open uitnodiging
                 </button>
             </form>
 
-            <p class="font-serif italic text-sm text-sepia-muted">
+            <p class="font-sans text-sepia-muted">
                 Je vindt je persoonlijke code op de uitnodiging.
             </p>
         </div>
@@ -113,18 +113,17 @@
         <nav class="fixed top-0 left-0 right-0 z-50 bg-cream/90 backdrop-blur-md border-b border-sepia-border/40 transition-all duration-300" id="navbar">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-20">
-                    <a href="#home" class="font-display text-xl sm:text-2xl tracking-widest text-sepia font-normal">
-                        JORN <span class="font-serif italic text-sepia-muted">&amp;</span> REANNE
+                    <a href="#home" class="font-serif text-xl sm:text-2xl tracking-widest text-sepia font-normal">
+                        Jorn <span class="font-serif italic text-sepia-muted">&amp;</span> Reanne
                     </a>
                     
                     <!-- Desktop Navigation Links -->
-                    <div class="hidden md:flex items-center space-x-8 font-serif text-lg tracking-wider">
-                        <a href="#home" class="hover:text-sepia-muted transition-colors duration-200">Home</a>
+                    <div class="hidden md:flex items-center space-x-8 font-sans text-lg tracking-wider">
                         <a href="#programma" class="hover:text-sepia-muted transition-colors duration-200">Programma</a>
                         <a href="#locatie" class="hover:text-sepia-muted transition-colors duration-200">Locatie</a>
-                        <a href="#praktisch" class="hover:text-sepia-muted transition-colors duration-200">Praktisch</a>
-                        <a href="#rsvp" class="px-5 py-2 border border-sepia text-sepia hover:bg-sepia hover:text-cream transition-all duration-300 text-xs tracking-widest font-sans font-medium rounded-sm">RSVP</a>
-                        <button type="button" onclick="logout()" class="text-xs font-sans tracking-widest text-sepia-muted hover:text-sepia transition-colors" title="Wissel code / uitloggen" aria-label="Uitloggen">
+                        <a href="#praktisch" class="hover:text-sepia-muted transition-colors duration-200">Praktische informatie</a>
+                        <a href="#rsvp" class="px-5 py-2 border border-sepia text-sepia hover:bg-sepia hover:text-cream transition-all duration-300 tracking-widest font-sans font-medium rounded-sm">RSVP</a>
+                        <button type="button" onclick="logout()" class="font-sans tracking-widest text-sepia-muted hover:text-sepia transition-colors" title="Wissel code / uitloggen" aria-label="Uitloggen">
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
                     </div>
@@ -142,11 +141,10 @@
             </div>
 
             <!-- Mobile Menu Dropdown -->
-            <div id="mobile-menu" class="hidden md:hidden bg-paper border-b border-sepia-border px-4 pt-2 pb-6 space-y-3 font-serif text-center text-lg">
-                <a href="#home" class="block py-2 text-sepia hover:text-sepia-muted" onclick="toggleMenu()">Home</a>
+            <div id="mobile-menu" class="hidden md:hidden bg-paper border-b border-sepia-border px-4 pt-2 pb-6 space-y-3 font-sans text-center text-lg">
                 <a href="#programma" class="block py-2 text-sepia hover:text-sepia-muted" onclick="toggleMenu()">Programma</a>
                 <a href="#locatie" class="block py-2 text-sepia hover:text-sepia-muted" onclick="toggleMenu()">Locatie</a>
-                <a href="#praktisch" class="block py-2 text-sepia hover:text-sepia-muted" onclick="toggleMenu()">Praktisch</a>
+                <a href="#praktisch" class="block py-2 text-sepia hover:text-sepia-muted" onclick="toggleMenu()">Praktische informatie</a>
                 <a href="#rsvp" class="inline-block mt-2 px-6 py-2 bg-sepia text-cream font-sans text-xs tracking-widest" onclick="toggleMenu()">RSVP</a>
             </div>
         </nav>
@@ -155,11 +153,11 @@
         <section id="home" class="min-h-screen pt-28 pb-16 flex flex-col justify-center items-center text-center px-4 relative overflow-hidden">
             <div class="max-w-4xl mx-auto space-y-6">
                 
-                <span id="guest-greeting" class="font-sans text-xs sm:text-sm tracking-[0.3em] text-sepia-light block">
+                <span id="guest-greeting" class="font-sans text-xl text-sepia-light block">
                     Wij gaan trouwen &amp; vieren dit graag met je
                 </span>
 
-                <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl font-normal tracking-wide text-sepia my-4">
+                <h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal tracking-wide text-sepia my-4">
                     Jorn <span class="font-serif italic text-4xl sm:text-6xl lg:text-7xl font-normal text-sepia-muted">&amp;</span> Reanne
                 </h1>
 
@@ -170,39 +168,39 @@
                              alt="Château de Goyet Illustratie" 
                              class="w-full h-auto rounded-sm object-cover"
                              onerror="this.onerror=null; this.src='https://placehold.co/600x750/F7F4EE/3E2B22?text=Chateau+de+Goyet';">
-                        <p class="font-serif text-sm italic text-sepia-light mt-3">Château de Goyet — Gesves, België</p>
+                        <p class="font-sans text-sm text-sepia-light mt-3">Château de Goyet — Gesves, België</p>
                     </div>
                 </div>
 
                 <!-- Date Banner -->
                 <div class="border-y border-sepia-border py-4 my-6">
-                    <p class="font-display text-2xl sm:text-3xl text-sepia tracking-widest">
+                    <p class="font-sans text-2xl sm:text-3xl text-sepia">
                         2 – 4 juli 2027
                     </p>
-                    <p class="font-sans text-xs tracking-wider text-sepia-light mt-1">
-                        Hoofddag: zaterdag 3 juli 2027
+                    <p class="font-sans text-sepia-light mt-1">
+                        Ceremonie: zaterdag 3 juli 2027
                     </p>
                 </div>
 
                 <!-- Live Countdown Timer -->
                 <div class="pt-4">
-                    <h3 class="font-serif text-lg text-sepia-light italic mb-4">Aftellen tot onze grote dag:</h3>
-                    <div id="countdown" class="grid grid-cols-4 gap-3 max-w-md mx-auto text-center font-serif">
+                    <h3 class="font-sans text-sepia-light mb-4">Aftellen tot onze grote dag:</h3>
+                    <div id="countdown" class="grid grid-cols-4 gap-3 max-w-md mx-auto text-center font-sans">
                         <div class="bg-paper p-3 border border-sepia-border/60 rounded-sm card-shadow">
                             <span id="days" class="text-2xl sm:text-4xl text-sepia font-semibold block">000</span>
-                            <span class="text-[10px] sm:text-xs font-sans tracking-widest text-sepia-light">dagen</span>
+                            <span class="font-sans tracking-widest text-sepia-light">dagen</span>
                         </div>
                         <div class="bg-paper p-3 border border-sepia-border/60 rounded-sm card-shadow">
                             <span id="hours" class="text-2xl sm:text-4xl text-sepia font-semibold block">00</span>
-                            <span class="text-[10px] sm:text-xs font-sans tracking-widest text-sepia-light">uur</span>
+                            <span class="font-sans tracking-widest text-sepia-light">uur</span>
                         </div>
                         <div class="bg-paper p-3 border border-sepia-border/60 rounded-sm card-shadow">
                             <span id="minutes" class="text-2xl sm:text-4xl text-sepia font-semibold block">00</span>
-                            <span class="text-[10px] sm:text-xs font-sans tracking-widest text-sepia-light">min.</span>
+                            <span class="font-sans tracking-widest text-sepia-light">min.</span>
                         </div>
                         <div class="bg-paper p-3 border border-sepia-border/60 rounded-sm card-shadow">
                             <span id="seconds" class="text-2xl sm:text-4xl text-sepia font-semibold block">00</span>
-                            <span class="text-[10px] sm:text-xs font-sans tracking-widest text-sepia-light">sec.</span>
+                            <span class="font-sans tracking-widest text-sepia-light">sec.</span>
                         </div>
                     </div>
                 </div>
@@ -219,13 +217,8 @@
         <!-- PROGRAMMA  -->
         <section id="programma" class="py-20 px-4 max-w-5xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="font-sans text-xs tracking-[0.25em] text-sepia-light block mb-2">Het weekend</span>
                 <h2 class="font-display text-4xl sm:text-5xl text-sepia">Programma</h2>
-                <p class="font-serif italic text-lg text-sepia-light mt-3">
-                    We vieren ons huwelijk op het prachtige kasteeldomein van Château de Goyet.
-                </p>
             </div>
-
             <div id="programma-grid" class="grid md:grid-cols-3 gap-8 relative"></div>
         </section>
 
@@ -233,18 +226,19 @@
         <section id="locatie" class="py-20 px-4 bg-paper/60 border-y border-sepia-border/40">
             <div class="max-w-5xl mx-auto">
                 <div class="text-center max-w-2xl mx-auto mb-14">
-                    <span class="font-sans text-xs tracking-[0.25em] text-sepia-light block mb-2">De locatie</span>
-                    <h2 class="font-display text-4xl sm:text-5xl text-sepia">Château de Goyet</h2>
-                    <p class="font-serif italic text-lg text-sepia-light mt-2">Gesves, Namur — België</p>
+                    <h2 class="font-display text-4xl sm:text-5xl text-sepia">Locatie</h2>
+                    <p class="font-sans text-sepia-light mt-3">
+                        We vieren ons huwelijk op het prachtige kasteeldomein van Château de Goyet.
+                    </p>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-12 items-center">
                     <!-- Location details -->
-                    <div class="space-y-6 font-serif">
+                    <div class="space-y-6">
                         <div class="bg-cardBg p-6 border border-sepia-border/60 rounded-sm card-shadow">
-                            <h3 class="text-xl text-sepia font-semibold mb-2 font-display">Adresgegevens</h3>
+                            <h3 class="text-xl text-sepia mb-2 font-display">Adresgegevens</h3>
                             <p class="text-sepia-light leading-relaxed">
-                                <strong>Château de Goyet</strong><br>
+                                Château de Goyet<br>
                                 Rue de Mozet 7<br>
                                 5340 Gesves, België
                             </p>
@@ -260,24 +254,42 @@
                         <div class="space-y-3 text-sepia-light text-base">
                             <h4 class="font-display text-lg text-sepia">Bereikbaarheid</h4>
                             <p>
-                                Het kasteel ligt in het groene hart van de Samson-vallei in de provincie Namen (België).
+                                Het kasteel ligt in het groene hart van de Samson-vallei in de provincie Namen (België) aan de rand van de Ardennen.
                             </p>
                             <ul class="space-y-1 list-disc list-inside text-sm">
-                                <li>Vanaf Utrecht: ca. 2 uur 45 min</li>
-                                <li>Vanaf Antwerpen: ca. 1 uur 30 min</li>
-                                <li>Vanaf Maastricht: ca. 1 uur</li>
+                                <li>Vanaf Utrecht: circa 2 uur 30 min</li>
+                                <li>Vanaf Amsterdam: circa 3 uur</li>
+                                <li>Vanaf Delft: circa 2 uur 30 min</li>
+                                <li>Vanaf Maastricht: circa 1 uur</li>
                             </ul>
+                        </div>
+                         <div class="space-y-3 text-sepia-light text-base">
+                            <h4 class="font-display text-lg text-sepia">Wat te doen in de omgeving</h4>
+                            <p>
+                                Heb je voor of na de bruiloft zin om de omgeving te verkennen? 
+                                De groene Samsonvallei is heerlijk om te wandelen, 
+                                fietsen of klimmen, en ook de prehistorische grotten van Goyet liggen vlakbij. 
+                                Liever een stadje bezoeken? Namen ligt op slechts 10 km afstand, en Dinant (30 min) 
+                                en Durbuy (40 min) zijn ook zeker de moeite waard!
+                            </p>
                         </div>
                     </div>
 
                     <!-- Info Card -->
                     <div class="bg-cardBg p-8 border border-sepia-border/60 rounded-sm card-shadow flex flex-col justify-center h-full text-center space-y-4">
-                        <div class="w-16 h-16 mx-auto rounded-full bg-cream border border-sepia-border flex items-center justify-center text-sepia text-2xl">
-                            <i class="fa-solid fa-castle"></i>
-                        </div>
+                        <!-- CHÂTEAU ILLUSTRATION IMAGE -->
+                <div class="my-6 flex justify-center">
+                    <div class="p-3 sm:p-4 bg-white/60 border border-sepia-border/60 rounded-sm max-w-xs sm:max-w-sm md:max-w-md card-shadow">
+                        <img src="chateau.jpeg" 
+                             alt="Château de Goyet Illustratie" 
+                             class="w-full h-auto rounded-sm object-cover"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x750/F7F4EE/3E2B22?text=Chateau+de+Goyet';">
+                        <p class="font-sans text-sm text-sepia-light mt-3">Château de Goyet — Gesves, België</p>
+                    </div>
+                </div>
                         <h3 class="font-display text-2xl text-sepia">Over het Kasteel</h3>
-                        <p class="font-serif text-sepia-light text-base leading-relaxed">
-                            Château de Goyet is een historisch kasteel omgeven door privétuinen, bossen en vijvers. Een sfeervolle sprookjesachtige plek waar we in alle rust samen onze bruiloft gaan vieren.
+                        <p class="font-sans text-sepia-light text-base leading-relaxed">
+                            Château de Goyet is een historisch kasteel in de Samsonvallei. Een heerlijke plek om een weekend lang samen te zijn en onze liefde met jullie te vieren.
                         </p>
                     </div>
                 </div>
@@ -287,8 +299,10 @@
         <!-- PRAKTISCHE INFORMATIE -->
         <section id="praktisch" class="py-20 px-4 max-w-5xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="font-sans text-xs tracking-[0.25em] text-sepia-light block mb-2">Goed om te weten</span>
                 <h2 class="font-display text-4xl sm:text-5xl text-sepia">Praktische informatie</h2>
+                <p class="font-sans text-sepia-light mt-3">
+                    Goed om te weten.
+                </p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-8">
@@ -299,9 +313,9 @@
                         <i class="fa-solid fa-user-tie"></i>
                     </div>
                     <h3 class="font-display text-2xl text-sepia">Dresscode</h3>
-                    <p class="font-serif text-base text-sepia-light leading-relaxed">
-                        <strong>Summer chic</strong><br>
-                        Feestelijke, stijlvolle dresscode waarbij je luchtige, elegante zomerkleding in lichte of vrolijke kleuren combineert.
+                    <p class="font-sans text-base text-sepia-light leading-relaxed">
+                        De dresscode is <strong>Summer Chic</strong>,
+                        een feestelijke, stijlvolle dresscode waarbij je luchtige, elegante zomerkleding in lichte of vrolijke kleuren combineert.
                     </p>
                 </div>
 
@@ -311,7 +325,7 @@
                         <i class="fa-solid fa-bed"></i>
                     </div>
                     <h3 class="font-display text-2xl text-sepia">Overnachten</h3>
-                    <p id="stay-info" class="font-serif text-base text-sepia-light leading-relaxed">
+                    <p id="stay-info" class="font-sans text-base text-sepia-light leading-relaxed">
                         Informatie over kamers op het kasteelterrein en B&amp;B's in Gesves &amp; Namur volgt later.
                     </p>
                 </div>
@@ -322,7 +336,7 @@
                         <i class="fa-solid fa-envelope-open-text"></i>
                     </div>
                     <h3 class="font-display text-2xl text-sepia">Cadeautip</h3>
-                    <p class="font-serif text-base text-sepia-light leading-relaxed">
+                    <p class="font-sans text-base text-sepia-light leading-relaxed">
                         Jullie komst is ons grootste cadeau. Mocht je ons toch een attentie willen schenken, dan sparen we voor onze droomhuwelijksreis.
                     </p>
                 </div>
@@ -342,9 +356,8 @@
             <div class="bg-cardBg p-8 sm:p-12 border border-sepia-border rounded-sm card-shadow relative">
                 
                 <div class="text-center max-w-xl mx-auto mb-10">
-                    <span class="font-sans text-xs tracking-[0.3em] text-sepia-light block mb-2">Aanwezigheid</span>
                     <h2 class="font-display text-4xl sm:text-5xl text-sepia">RSVP</h2>
-                    <p class="font-serif italic text-sepia-light mt-2 text-lg">
+                    <p class="font-sans text-sepia-light mt-2 text-lg">
                         Laat ons alvast weten of je erbij kunt zijn!
                     </p>
                 </div>
@@ -353,28 +366,28 @@
                 <form id="rsvp-form" onsubmit="handleRSVPSubmit(event)" class="space-y-6 font-serif">
                     <div class="grid md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-xs font-sans tracking-wider text-sepia mb-2" for="guest-name">
-                                Naam &amp; Achternaam 
+                            <label class="block font-sans text-sepia mb-2" for="guest-name">
+                                Naam &amp; achternaam 
                             </label>
                             <input type="text" id="guest-name" required
-                                   class="w-full bg-cream border border-sepia-border p-3 focus:outline-none focus:border-sepia text-sepia rounded-sm font-serif text-base"
+                                   class="w-full bg-cream border border-sepia-border p-3 focus:outline-none focus:border-sepia text-sepia rounded-sm font-sans text-base"
                                    placeholder="bijv. Jan &amp; Anna Jansen">
                         </div>
                         <div>
-                            <label class="block text-xs font-sans tracking-wider text-sepia mb-2" for="guest-email">
+                            <label class="block font-sans text-sepia mb-2" for="guest-email">
                                 E-mailadres 
                             </label>
                             <input type="email" id="guest-email" required
-                                   class="w-full bg-cream border border-sepia-border p-3 focus:outline-none focus:border-sepia text-sepia rounded-sm font-serif text-base"
+                                   class="w-full bg-cream border border-sepia-border p-3 focus:outline-none focus:border-sepia text-sepia rounded-sm font-sans text-base"
                                    placeholder="uw.email@example.com">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-sans tracking-wider text-sepia mb-2">
+                        <label class="block font-sans text-sepia mb-2">
                             Aanwezigheid 
                         </label>
-                        <div id="rsvp-attendance-options" class="space-y-3 font-serif text-base text-sepia-dark">
+                        <div id="rsvp-attendance-options" class="space-y-3 font-sans text-base text-sepia-dark">
                             <label class="flex items-center gap-3 cursor-pointer p-3 border border-sepia-border/60 rounded-sm bg-cream/50 hover:bg-cream transition-colors">
                                 <input type="radio" name="attendance" value="full-weekend" checked class="accent-sepia">
                                 <span>Ja, ik ben/wij zijn het <strong>gehele weekend</strong> aanwezig (2 – 4 juli)</span>
@@ -391,26 +404,26 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-sans tracking-wider text-sepia mb-2" for="dietary">
+                        <label class="block font-sans text-sepia mb-2" for="dietary">
                             Dieetwensen of allergieën
                         </label>
                         <input type="text" id="dietary"
-                               class="w-full bg-cream border border-sepia-border p-3 focus:outline-none focus:border-sepia text-sepia rounded-sm font-serif text-base"
+                               class="w-full bg-cream border border-sepia-border p-3 focus:outline-none focus:border-sepia text-sepia rounded-sm font-sans text-base"
                                placeholder="bijv. Vegetarisch, glutenvrij...">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-sans tracking-wider text-sepia mb-2" for="message">
+                        <label class="block font-sans text-sepia mb-2" for="message">
                             Bericht voor het bruidspaar
                         </label>
                         <textarea id="message" rows="4"
-                                  class="w-full bg-cream border border-sepia-border p-3 focus:outline-none focus:border-sepia text-sepia rounded-sm font-serif text-base"
+                                  class="w-full bg-cream border border-sepia-border p-3 focus:outline-none focus:border-sepia text-sepia rounded-sm font-sans text-base"
                                   placeholder="Laat een lief berichtje of vraag achter..."></textarea>
                     </div>
 
                     <div class="text-center pt-4">
                         <button type="submit"
-                                class="px-8 py-3 bg-sepia text-cream hover:bg-sepia-dark transition-all duration-300 font-sans text-xs tracking-[0.2em] font-medium rounded-sm">
+                                class="px-8 py-3 bg-sepia text-cream hover:bg-sepia-dark transition-all duration-300 font-sans font-medium rounded-sm">
                             Verstuur Bevestiging
                         </button>
                     </div>
@@ -422,10 +435,10 @@
                         <i class="fa-solid fa-heart"></i>
                     </div>
                     <h3 class="font-display text-3xl text-sepia">Bedankt voor je reactie!</h3>
-                    <p class="font-serif italic text-lg text-sepia-light max-w-md mx-auto">
+                    <p class="font-sans italic text-lg text-sepia-light max-w-md mx-auto">
                         We hebben je RSVP in goede orde ontvangen. We kijken er enorm naar uit om dit bijzondere weekend samen te vieren!
                     </p>
-                    <button onclick="resetRSVPForm()" class="mt-4 text-xs font-sans tracking-widest text-sepia underline">
+                    <button onclick="resetRSVPForm()" class="mt-4 font-sans text-sepia underline">
                         Nog een reactie versturen
                     </button>
                 </div>
@@ -435,8 +448,10 @@
         <!-- FOOTER -->
         <footer class="py-12 border-t border-sepia-border text-center bg-paper/40">
             <div class="max-w-4xl mx-auto px-4 space-y-4">
-                <h4 class="font-display text-3xl text-sepia">Jorn &amp; Reanne</h4>
-                <p class="font-serif text-base italic text-sepia-light">3 juli 2027 — Château de Goyet</p>
+                <h1 class="font-serif text-[40px] text-sepia font-normal">
+                    Jorn <span class="font-serif italic text-sepia-muted">&amp;</span> Reanne
+                </h1>
+                <p class="font-sans text-base text-sepia-light">3 juli 2027 — Château de Goyet</p>
             </div>
         </footer>
 
@@ -487,20 +502,20 @@
                 dayLabel: "Dag 1",
                 title: "Vrijdag 2 juli",
                 subtitle: "Welkom & borrel",
-                dress: "NTB",
+                dress: "Dresscode: NTB",
                 highlight: false,
                 items: [
                     { time: "17:00", text: "Aankomst & inchecken in het Château", roles: ["chateau"] },
                     { time: "17:00", text: "Aankomst & inchecken in de Manoir", roles: ["manoir"] },
                     { time: "17:00", text: "Aankomst & welkom op het chateau", roles: ["hotel"] },
-                    { time: "17:30", text: "Wwelkomstborrel incl. pizza's", roles: ["chateau", "manoir", "hotel"] }
+                    { time: "17:30", text: "Welkomstborrel met pizza's", roles: ["chateau", "manoir", "hotel"] }
                 ]
             },
             zaterdag: {
                 dayLabel: "Dag 2",
                 title: "Zaterdag 3 juli",
                 subtitle: "De grote dag",
-                dress: "Kleding: summer chic",
+                dress: "Dresscode: Summer Chic",
                 highlight: true,
                 items: [
                     { time: "8:30", text: "Ontbijt", roles: ["chateau"] },
@@ -515,8 +530,8 @@
             zondag: {
                 dayLabel: "Dag 3",
                 title: "Zondag 4 juli",
-                subtitle: "Katerontbijt & afscheid",
-                dress: "Kleding: comfy & casual",
+                subtitle: "Brunch & afscheid",
+                dress: "Dresscode: Comfy & Casual",
                 highlight: false,
                 items: [
                     { time: "9:30", text: "Brunch", roles: ["chateau", "manoir", "hotel", "zatzon"] },
@@ -631,14 +646,14 @@ const GUEST_PROFILES = {
 
             grid.innerHTML = visibleCards.map(card => `
                 <div class="bg-cardBg p-8 ${card.highlight ? 'border-2 border-sepia/60 relative' : 'border border-sepia-border/60'} rounded-sm card-shadow flex flex-col justify-between">
-                    ${card.highlight ? `<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-sepia text-cream font-sans text-[10px] tracking-widest px-3 py-1 rounded-full">Trouwdag</div>` : ''}
+                    ${card.highlight ? `<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-sepia text-cream font-sans text-[15px] tracking-widest px-3 py-1 rounded-full">Trouwdag</div>` : ''}
                     <div>
                         <div class="border-b border-sepia-border/40 pb-4 mb-6 text-center">
-                            <span class="font-sans text-xs tracking-widest text-sepia-light block">${card.dayLabel}</span>
+                            <span class="font-sans text-sepia-light block">${card.dayLabel}</span>
                             <h3 class="font-display text-2xl text-sepia font-normal mt-1">${card.title}</h3>
-                            <p class="font-serif text-sm italic text-sepia-light">${card.subtitle}</p>
+                            <p class="font-sans text-sepia-light">${card.subtitle}</p>
                         </div>
-                        <ul class="space-y-4 font-serif text-base">
+                        <ul class="space-y-4 font-sans text-base">
                             ${card.items.map(item => `
                                 <li class="flex items-start">
                                     <span class="font-semibold w-16 shrink-0 text-sepia">${item.time}</span>
@@ -647,7 +662,7 @@ const GUEST_PROFILES = {
                             `).join('')}
                         </ul>
                     </div>
-                    <div class="mt-8 pt-4 border-t border-sepia-border/30 text-center font-sans text-xs text-sepia-light">
+                    <div class="mt-8 pt-4 border-t border-sepia-border/30 text-center font-sans text-sepia-light">
                         ${card.dress}
                     </div>
                 </div>
@@ -688,7 +703,7 @@ const GUEST_PROFILES = {
 
         // Countdown Timer Logic
         function updateCountdown() {
-            const targetDate = new Date('July 3, 2027 14:00:00').getTime();
+            const targetDate = new Date('July 3, 2027 14:30:00').getTime();
             const now = new Date().getTime();
             const difference = targetDate - now;
 
